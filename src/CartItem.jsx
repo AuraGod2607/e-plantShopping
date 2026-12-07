@@ -35,26 +35,26 @@ const CartItem = ({ onContinueShopping }) => {
     setCheckoutMessage('Coming Soon: checkout will be available in a future version.');
   };
 
-  // ===================== PARTE DE PAULO =====================
-  // Estos tres manejadores envían acciones a Redux con dispatch(...).
-  // Modelo que ya funciona en ProductList.jsx: dispatch(addItem(plant));
+  // Los tres botones envían acciones a Redux con dispatch(...); los reducers están en CartSlice.jsx.
 
-  // TODO (Paulo): sumar 1 a la cantidad de este item.
-  // Pista: dispatch(updateQuantity({ name: ..., quantity: ... }));
+  // Suma 1 a la cantidad de esta planta.
   const handleIncrement = (item) => {
+    dispatch(updateQuantity({ name: item.name, quantity: item.quantity + 1 }));
   };
 
-  // TODO (Paulo): restar 1 a la cantidad.
-  // Si la cantidad es mayor que 1, updateQuantity con quantity - 1.
-  // Si es 1, en vez de dejarla en 0, saca el item del carrito con removeItem.
+  // Resta 1. Si quedaba una sola unidad, en vez de dejarla en 0 la saca del carrito.
   const handleDecrement = (item) => {
+    if (item.quantity > 1) {
+      dispatch(updateQuantity({ name: item.name, quantity: item.quantity - 1 }));
+    } else {
+      dispatch(removeItem(item.name));
+    }
   };
 
-  // TODO (Paulo): sacar el item del carrito con removeItem.
-  // Ojo: el reducer removeItem que escribas en CartSlice.jsx espera el nombre (item.name).
+  // Saca la planta del carrito por completo.
   const handleRemove = (item) => {
+    dispatch(removeItem(item.name));
   };
-  // ===========================================================
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
